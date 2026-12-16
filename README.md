@@ -7,7 +7,7 @@ My experience spans building business-critical enterprise systems and taking AI 
 As **Co-Founder and CTO at EditSpur**, I led the architecture and development of two AI products.
 
 - **ResearchHand** — An AI research copilot that attracted **over 100 regular users in its first two months**.
-- **[Fika](https://www.usefika.com/)** — A multi-agent platform that brings market research, editorial planning, content generation and performance analytics together for B2B software teams.
+- **Fika** — A multi-agent platform that brings market research, editorial planning, content generation and performance analytics together for B2B software teams.
 
 At **Direct Line Supplies**, I developed applications supporting **up to £1M in monthly revenue** across procurement, sales, warehousing, logistics and financial reconciliation.
 
