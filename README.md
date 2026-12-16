@@ -1,79 +1,44 @@
-I build AI products and the back-end systems that keep them running. As co-founder and CTO at EditSpur, I took two products from architecture to launch. At Direct Line Supplies, I built software for purchasing, logistics and finance.
+I'm a **Senior Software Engineer** specialising in applied AI, distributed systems and enterprise software. I help businesses automate complex operations, make better decisions and bring new products to market.
 
-**When a system fails halfway through a job, how much work can we save?**
+My experience spans building business-critical enterprise systems and taking AI products from concept to commercial launch.
 
-For a researcher, that might mean repeating a long search. For a dispatcher, it might mean waiting for accounting software to come back online before a delivery can leave. Here’s how I approached both problems.
+### What I've built
 
-## Selected work
+As **Co-Founder and CTO at EditSpur**, I led the architecture and development of two AI products.
 
-### ResearchHand · AI research copilot
+- **ResearchHand** — An AI research copilot that attracted **over 100 regular users in its first two months**.
+- **[Fika](https://www.usefika.com/)** — A multi-agent platform that brings market research, editorial planning, content generation and performance analytics together for B2B software teams.
 
-I built the Flutter app and deployed the Python back end for a research workspace that reached **100+ regular users in its first two months**.
+At **Direct Line Supplies**, I developed applications supporting **up to £1M in monthly revenue** across procurement, sales, warehousing, logistics and financial reconciliation.
 
-Researchers could search PubMed, query uploaded documents and follow citations back to the source. I designed Mira, the assistant, to answer straightforward questions directly and delegate specialist work only when needed.
+**Operational impact**
 
-```mermaid
-flowchart TD
-    Q[Research question] --> M{Mira}
-    M --> A[Direct answer]
-    M --> S[Quick search]
-    M --> D[Deep research]
-    M --> P[Paper discovery]
-    S --> E[Answer with sources]
-    D --> E
-    P --> R[Structured PubMed records]
-    R --> W[Save to project]
-```
+- Cut management approval times **from days to minutes**.
+- Bring procurement turnaround below **24 hours**.
+- Reduce the number of batches needed for bulk price updates **by 90%**.
 
-<details>
-<summary><strong>Engineering notes · Recovery, memory and citation integrity</strong></summary>
+### Engineering interests
 
-- **Recovery.** I saved completed steps in PostgreSQL so interrupted research jobs could resume from the last checkpoint. Celery, Redis and asyncio coordinated concurrent searches on a single EC2 micro instance.
-- **Memory.** I combined recent messages with semantic search over earlier exchanges in the same thread. If pgvector was unavailable, Mira could still use the latest context.
-- **Citation integrity.** I validated PubMed records with Pydantic and passed them straight to the app. This avoided a second model pass that could alter a citation or abstract.
+I'm particularly interested in what it takes to run reliable, commercially viable AI systems, from agent orchestration and retrieval quality to fault tolerance, infrastructure efficiency and cost control.
 
-</details>
+### Core expertise
 
-### [Fika](https://www.usefika.com/) · AI content automation
+- Applied AI, multi-agent systems and retrieval-augmented generation (RAG)
+- Distributed systems and event-driven architecture
+- Back-end engineering and API design
+- Enterprise software and business process automation
+- Cloud infrastructure and production reliability
+- Technical leadership and end-to-end product development
 
-I designed a **five-agent system** that turned market research into editorial plans, social posts and performance reports. Editors could inspect the research, compare drafts and decide what went live.
+### Tech stack
 
-I designed the workflow around four questions that come up when several agents and external services share a job.
-
-| Question | How I handled it |
+| Area | Technologies |
 | --- | --- |
-| Is the research current? | Writing agents could proceed only after research finished for the current campaign run. |
-| Is a post live? | I tracked editorial approval separately from the publishing provider’s confirmation. |
-| Did a post get zero engagement? | I recorded failed analytics requests separately so missing data couldn’t count as zero. |
-| Can another worker call the model? | I used Redis and Lua to enforce shared rate limits across Celery workers. |
+| Languages | Python, C#, TypeScript |
+| Back end | Django, .NET |
+| Data and messaging | PostgreSQL, Redis, Kafka |
+| Web and mobile | React, Flutter |
+| Cloud | AWS, Google Cloud |
 
-### Direct Line Supplies · Enterprise software
+I enjoy taking ownership of complex engineering problems and working with business and technical teams to build products that deliver measurable results.
 
-As the team’s primary developer on a procurement platform, I built remote approvals that cut **management sign-off from days to minutes**. If an order changed, the system cancelled the pending request so managers reviewed the latest terms.
-
-I also separated invoice printing from Sage 50 synchronisation. Dispatchers could print delivery paperwork during an accounting outage, while failed updates retried in the background. I checked record references before retries to reduce the risk of duplicate entries.
-
-<details>
-<summary><strong>More work · Dispatch, forecasting and reconciliation</strong></summary>
-
-- Built a Vue.js dispatch board and a Python connector so planners could reassign stops and resequence deliveries across runs.
-- Scheduled Temporal Fusion Transformer forecasts in Odoo and built replenishment reports that helped buyers compare projected shortages with incoming stock.
-- Built an audit API that linked discrepancies between purchasing and accounting records to the original orders.
-
-</details>
-
-## Technologies I work with
-
-| Area | Tools |
-| --- | --- |
-| Applied AI | OpenAI Agents SDK, Pydantic AI, LangChain, Claude, GPT Researcher, pgvector |
-| Back-end engineering | Python, Django, Django REST Framework, C#, .NET, PostgreSQL |
-| Distributed systems | Apache Kafka, Celery, Redis, asyncio, WebSockets |
-| Web and mobile | TypeScript, React, Next.js, Vue.js, Dart, Flutter |
-| Infrastructure and testing | AWS EC2, Google Cloud, Docker, pytest, Vitest, Logfire |
-
-## Beyond the code
-
-I taught **55+ learners** at Data Girl Technologies, helping beginners go from their first HTML pages to deploying full-stack applications.
-
-If you’re working on agent reliability, retrieval quality or distributed job processing, [I’d love to compare notes](mailto:obiemmanuel2018@gmail.com).
